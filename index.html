@@ -7,24 +7,18 @@
   <meta name="author" content="Proyecto Académico ADSO - SENA">
   <title>Aventura Global | Descubre Colombia</title>
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="img/logo/favicon.svg">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Estilos Principales -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Barra de Progreso de Lectura / Scroll -->
+  
   <div class="scroll-progress-bar" id="scrollProgressBar"></div>
 
-  <!-- ==========================================
-       HEADER & NAVEGACIÓN
-       ========================================== -->
   <header class="header" id="header">
     <div class="header-container">
       <a href="#inicio" class="logo" aria-label="Ir a inicio de Aventura Global">
@@ -35,14 +29,12 @@
         </div>
       </a>
 
-      <!-- Botón Menú Hamburguesa para Móviles -->
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mainNav">
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
       </button>
 
-      <!-- Navegación Principal -->
       <nav class="nav-menu" id="mainNav" aria-label="Navegación principal">
         <ul class="nav-list">
           <li class="nav-item"><a href="#inicio" class="nav-link active">Inicio</a></li>
@@ -59,98 +51,81 @@
   </header>
 
   <main>
-    <!-- ==========================================
-         SECCIÓN 1: HERO PRINCIPAL
-         ========================================== -->
-    <section class="hero" id="inicio">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <span class="hero-badge animate-fade-in">✈️ Viajes Sin Límites • Descubre Colombia</span>
-        <h1 class="hero-title animate-slide-up">AVENTURA GLOBAL</h1>
-        <p class="hero-subtitle animate-slide-up">
-          “Descubre los destinos, paisajes y experiencias que hacen de Colombia un lugar inolvidable.”
-        </p>
-        <div class="hero-actions animate-slide-up">
-          <a href="#destinos" class="btn btn-primary">Explorar destinos</a>
-          <a href="#viajero" class="btn btn-secondary">Planear mi viaje</a>
+    
+    <section class="hero cinematic-hero" id="inicio" aria-label="Experiencias cinematográficas de Colombia">
+      
+      <div class="cinematic-indicator" id="cinematicIndicator"></div>
+
+      <div class="cinematic-cards-wrapper" id="cinematicDemo"></div>
+
+      <div class="cinematic-overlay"></div>
+
+      <div class="cinematic-details" id="details-even">
+        <div class="place-box">
+          <span class="text">Magdalena • Sierra Nevada</span>
         </div>
+        <div class="title-box-1">
+          <h1 class="title-1">PARQUE</h1>
+        </div>
+        <div class="title-box-2">
+          <div class="title-2">TAYRONA</div>
+        </div>
+        <p class="desc">El encuentro místico entre la selva tropical de la Sierra Nevada y las bahías cristalinas de Cabo San Juan.</p>
+        <div class="cta">
+          <a href="#contacto" class="bookmark" aria-label="Cotizar viaje a Parque Tayrona" title="Cotizar este destino">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </a>
+          <a href="#destinos" class="discover">Explorar Destinos</a>
+          <a href="#experiencias" class="discover discover-secondary">Ver Paquetes</a>
+        </div>
+      </div>
+
+      <div class="cinematic-details" id="details-odd">
+        <div class="place-box">
+          <span class="text"></span>
+        </div>
+        <div class="title-box-1">
+          <h1 class="title-1"></h1>
+        </div>
+        <div class="title-box-2">
+          <div class="title-2"></div>
+        </div>
+        <p class="desc"></p>
+        <div class="cta">
+          <a href="#contacto" class="bookmark" aria-label="Cotizar viaje" title="Cotizar este destino">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </a>
+          <a href="#destinos" class="discover">Explorar Destinos</a>
+          <a href="#experiencias" class="discover discover-secondary">Ver Paquetes</a>
+        </div>
+      </div>
+
+      <div class="cinematic-pagination" id="cinematicPagination">
+        <button class="arrow arrow-prev" id="cinematicPrev" aria-label="Destino anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="arrow arrow-next" id="cinematicNext" aria-label="Siguiente destino">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="progress-sub-container">
+          <div class="progress-sub-background">
+            <div class="progress-sub-foreground"></div>
+          </div>
+        </div>
+
+        <div class="slide-numbers" id="cinematicSlideNumbers"></div>
       </div>
     </section>
 
-    <!-- ==========================================
-         SECCIÓN 2: GALERÍA 3D 360° DE DESTINOS (GSAP + SCROLLTRIGGER)
-         ========================================== -->
-    <section class="gallery-3d-wrapper" id="galeria-3d" aria-label="Galería 3D 360 grados de destinos colombianos">
-      <div class="gallery-container">
-        <!-- Encabezado de la Sección 3D -->
-        <div class="gallery-header text-center">
-          <span class="section-tag">Colección 360°</span>
-          <h2 class="section-title text-white">Explora Colombia en 360°</h2>
-          <p class="section-subtitle text-light-gray">Gira e interactúa con los destinos más emblemáticos de nuestro país.</p>
-        </div>
-
-        <div class="scene">
-          <!-- Halos de luz de ambiente Claymorphic -->
-          <div class="ambient-glow glow-1"></div>
-          <div class="ambient-glow glow-2"></div>
-
-          <!-- Panel Flotante Izquierdo Dinámico (Claymorphism) -->
-          <div class="info-panel clay-box">
-            <div class="panel-badge">
-              <span class="pulse-dot"></span>
-              <span class="badge-text" id="card-category">COLOMBIA 360°</span>
-            </div>
-            
-            <div class="counter-wrapper">
-              <span id="current-index" class="counter-number">01</span>
-              <span class="counter-divider">/</span>
-              <span id="total-count" class="counter-total">08</span>
-            </div>
-
-            <div class="text-content">
-              <h2 id="card-title" class="panel-title">Cargando Destino...</h2>
-              <p id="card-desc" class="panel-description">Explora los tesoros naturales y culturales más fascinantes de Colombia.</p>
-            </div>
-
-            <div class="panel-footer">
-              <div class="panel-controls">
-                <button type="button" class="ctrl-btn" id="btn-prev-3d" aria-label="Destino anterior">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                </button>
-                <a href="#destinos" class="clay-btn" id="explore-btn">
-                  <span>Ver Destinos</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </a>
-                <button type="button" class="ctrl-btn" id="btn-next-3d" aria-label="Siguiente destino">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Contenedor 3D de Tarjetas Claymorphism -->
-          <div class="sphere-viewport">
-            <div class="sphere" id="card-sphere">
-              <!-- Las tarjetas .clay-card se inyectan dinámicamente con JavaScript -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Indicador Interactivo 360° -->
-        <div class="scroll-hint">
-          <span>Arrastra horizontalmente o usa las flechas para explorar 360°</span>
-          <div class="drag-icon">
-            <span class="drag-arrow">‹</span>
-            <span class="drag-dot"></span>
-            <span class="drag-arrow">›</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         SECCIÓN 3: DESCUBRE COLOMBIA (PROPUESTA & REGIONES)
-         ========================================== -->
     <section class="discover-section" id="descubre">
       <div class="container">
         <div class="discover-intro">
@@ -161,7 +136,6 @@
           </p>
         </div>
 
-        <!-- Cuadrícula de 6 Regiones Culturales y Naturales -->
         <div class="regions-grid">
           <article class="region-card">
             <div class="region-icon">🌊</div>
@@ -208,9 +182,6 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         SECCIÓN 4: INTERACTIVA "¿QUÉ TIPO DE VIAJERO ERES?"
-         ========================================== -->
     <section class="traveler-section" id="viajero">
       <div class="container">
         <div class="traveler-header text-center">
@@ -218,7 +189,6 @@
           <h2 class="section-title">¿Qué tipo de viajero eres?</h2>
           <p class="traveler-lead">“Tu próxima aventura puede estar más cerca de lo que imaginas.” Selecciona tu estilo y déjanos inspirarte:</p>
 
-          <!-- Filtros Interactivos -->
           <div class="traveler-filters" id="travelerFilters" role="group" aria-label="Filtros por tipo de viajero">
             <button class="filter-btn active" data-type="todos">Todos los Estilos</button>
             <button class="filter-btn" data-type="naturaleza">🌿 Naturaleza</button>
@@ -230,16 +200,12 @@
           </div>
         </div>
 
-        <!-- Contenedor dinámico de resultados recomendados -->
         <div class="traveler-results" id="travelerResults">
-          <!-- Renderizado dinámico vía JavaScript con destinos recomendados -->
+          
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         SECCIÓN 5: TODOS LOS DESTINOS OBLIGATORIOS (20 DESTINOS)
-         ========================================== -->
     <section class="destinations-section" id="destinos">
       <div class="container">
         <div class="destinations-header text-center">
@@ -247,7 +213,6 @@
           <h2 class="section-title">Destinos que debes vivir</h2>
           <p class="section-subtitle">“Colombia cambia de paisaje, pero nunca deja de sorprender.” Conoce los 20 destinos más cautivadores:</p>
 
-          <!-- Filtro por Región geográfica -->
           <div class="region-filter-tabs" id="regionTabs">
             <button class="tab-btn active" data-region="todas">Todas las Regiones (20)</button>
             <button class="tab-btn" data-region="caribe">Caribe</button>
@@ -259,10 +224,8 @@
           </div>
         </div>
 
-        <!-- Grid de Tarjetas de Destinos (20 Destinos Oficiales) -->
         <div class="destinations-grid" id="destinationsGrid">
 
-          <!-- 1. Santuario de Las Lajas -->
           <article class="dest-card" data-region="narino" data-tags="historia cultura arquitectura">
             <div class="dest-card-media">
               <img src="img/destinos/santuariodelaslajas.jfif" alt="Santuario de Las Lajas en Ipiales, Nariño, Colombia" loading="lazy">
@@ -279,7 +242,6 @@
             </div>
           </article>
 
-          <!-- 2. Parque Tayrona -->
           <article class="dest-card highlight-card" data-region="caribe" data-tags="playa naturaleza aventura">
             <div class="dest-card-media">
               <img src="img/destinos/bahias tayrona.jfif" alt="Bahías y playas del Parque Nacional Natural Tayrona, Magdalena, Colombia" loading="lazy">
@@ -296,7 +258,6 @@
             </div>
           </article>
 
-          <!-- 3. Valle del Cocora -->
           <article class="dest-card" data-region="cafetero" data-tags="naturaleza cafe aventura">
             <div class="dest-card-media">
               <img src="img/destinos/vallecocora.jpg" alt="Palmas de cera en el Valle del Cocora, Quindío, Colombia" loading="lazy">
@@ -313,7 +274,6 @@
             </div>
           </article>
 
-          <!-- 4. Parque del Café -->
           <article class="dest-card" data-region="cafetero" data-tags="cultura cafe aventura">
             <div class="dest-card-media">
               <img src="img/destinos/parque del cafe.jfif" alt="Parque del Café y tradición cafetera, Quindío, Colombia" loading="lazy">
@@ -330,7 +290,6 @@
             </div>
           </article>
 
-          <!-- 5. La Guajira -->
           <article class="dest-card" data-region="caribe" data-tags="aventura naturaleza cultura">
             <div class="dest-card-media">
               <img src="img/destinos/expedicion ala guajira.jpg" alt="Dunas y desierto en expedición a La Guajira, Colombia" loading="lazy">
@@ -347,7 +306,6 @@
             </div>
           </article>
 
-          <!-- 6. Palomino -->
           <article class="dest-card" data-region="caribe" data-tags="playa naturaleza aventura">
             <div class="dest-card-media">
               <img src="img/destinos/palomino.jpg" alt="Playas tropicales y desembocadura en Palomino, La Guajira, Colombia" loading="lazy">
@@ -364,7 +322,6 @@
             </div>
           </article>
 
-          <!-- 7. Cartagena -->
           <article class="dest-card highlight-card" data-region="caribe" data-tags="historia cultura playa">
             <div class="dest-card-media">
               <img src="img/destinos/cartagena.jfif" alt="Centro histórico amurallado de Cartagena de Indias, Bolívar, Colombia" loading="lazy">
@@ -381,7 +338,6 @@
             </div>
           </article>
 
-          <!-- 8. Piedra del Peñol -->
           <article class="dest-card" data-region="andes" data-tags="aventura naturaleza">
             <div class="dest-card-media">
               <img src="img/destinos/piedradelpenol.jpg" alt="Piedra del Peñol y embalse de Guatapé en Antioquia, Colombia" loading="lazy">
@@ -398,7 +354,6 @@
             </div>
           </article>
 
-          <!-- 9. Guatapé -->
           <article class="dest-card" data-region="andes" data-tags="cultura historia">
             <div class="dest-card-media">
               <img src="img/destinos/guatape.jpg" alt="Calles coloridas y tradicionales zócalos de Guatapé, Antioquia, Colombia" loading="lazy">
@@ -415,7 +370,6 @@
             </div>
           </article>
 
-          <!-- 10. Gigante, Huila -->
           <article class="dest-card" data-region="huila" data-tags="naturaleza aventura">
             <div class="dest-card-media">
               <img src="img/destinos/manodelgigante.jpg" alt="Mirador ecológico de la Mano del Gigante en Gigante, Huila, Colombia" loading="lazy">
@@ -432,7 +386,6 @@
             </div>
           </article>
 
-          <!-- 11. Comuna 13 -->
           <article class="dest-card" data-region="andes" data-tags="cultura historia aventura">
             <div class="dest-card-media">
               <img src="img/destinos/comuna13.jpg" alt="Muralismo y escaleras eléctricas de la Comuna 13, Medellín, Colombia" loading="lazy">
@@ -449,7 +402,6 @@
             </div>
           </article>
 
-          <!-- 12. Medellín -->
           <article class="dest-card" data-region="andes" data-tags="cultura aventura">
             <div class="dest-card-media">
               <img src="img/destinos/medellin.jpg" alt="Panorámica urbana y metrocable en Medellín, Antioquia, Colombia" loading="lazy">
@@ -466,7 +418,6 @@
             </div>
           </article>
 
-          <!-- 13. Desierto de la Tatacoa -->
           <article class="dest-card highlight-card" data-region="huila" data-tags="naturaleza aventura historia">
             <div class="dest-card-media">
               <img src="img/destinos/villavieja.jpg" alt="Formaciones geológicas y laberintos del Desierto de la Tatacoa, Huila, Colombia" loading="lazy">
@@ -483,7 +434,6 @@
             </div>
           </article>
 
-          <!-- 14. Villavieja, Huila -->
           <article class="dest-card" data-region="huila" data-tags="cultura historia">
             <div class="dest-card-media">
               <img src="img/destinos/villavieja_pueblo.jpg" alt="Plaza colonial y arquitectura tradicional de Villavieja, Huila, Colombia" loading="lazy">
@@ -500,7 +450,6 @@
             </div>
           </article>
 
-          <!-- 15. Barichara -->
           <article class="dest-card" data-region="andes" data-tags="cultura historia">
             <div class="dest-card-media">
               <img src="img/destinos/barichara.jfif" alt="Calles empedradas y casas de tapia pisada en Barichara, Santander, Colombia" loading="lazy">
@@ -517,7 +466,6 @@
             </div>
           </article>
 
-          <!-- 16. San Andrés Islas -->
           <article class="dest-card" data-region="caribe" data-tags="playa naturaleza aventura">
             <div class="dest-card-media">
               <img src="img/destinos/san andres.jfif" alt="Mar de los siete colores en San Andrés Islas, Colombia" loading="lazy">
@@ -534,7 +482,6 @@
             </div>
           </article>
 
-          <!-- 17. Bogotá -->
           <article class="dest-card" data-region="andes" data-tags="historia cultura">
             <div class="dest-card-media">
               <img src="img/destinos/bogota.jpg" alt="Plaza de Bolívar y arquitectura colonial en Bogotá, Colombia" loading="lazy">
@@ -551,7 +498,6 @@
             </div>
           </article>
 
-          <!-- 18. Monserrate -->
           <article class="dest-card" data-region="andes" data-tags="historia naturaleza cultura">
             <div class="dest-card-media">
               <img src="img/destinos/MONSERRATE.jpg" alt="Santuario y cumbre del cerro de Monserrate en Bogotá, Colombia" loading="lazy">
@@ -568,7 +514,6 @@
             </div>
           </article>
 
-          <!-- 19. Villa de Leyva -->
           <article class="dest-card" data-region="andes" data-tags="historia cultura">
             <div class="dest-card-media">
               <img src="img/destinos/villadeleyva.jpg" alt="Plaza Mayor empedrada de Villa de Leyva, Boyacá, Colombia" loading="lazy">
@@ -585,7 +530,6 @@
             </div>
           </article>
 
-          <!-- 20. Amazonas – Leticia -->
           <article class="dest-card highlight-card" data-region="amazonia" data-tags="naturaleza aventura cultura">
             <div class="dest-card-media">
               <img src="img/destinos/leticia.jpg" alt="Selva amazónica y río en Leticia, Amazonas, Colombia" loading="lazy">
@@ -606,9 +550,6 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         SECCIÓN 6: PAQUETES TURÍSTICOS Y PRECIOS
-         ========================================== -->
     <section class="packages-section" id="experiencias">
       <div class="container">
         <div class="packages-header text-center">
@@ -622,7 +563,6 @@
 
         <div class="packages-grid">
 
-          <!-- Paquete 1: Caribe Esencial -->
           <article class="package-card">
             <div class="package-badge">Más Popular</div>
             <div class="package-header">
@@ -651,7 +591,6 @@
             </div>
           </article>
 
-          <!-- Paquete 2: Colombia Cafetera -->
           <article class="package-card">
             <div class="package-header">
               <h3>Colombia Cafetera</h3>
@@ -679,7 +618,6 @@
             </div>
           </article>
 
-          <!-- Paquete 3: Colombia Andina -->
           <article class="package-card featured-package">
             <div class="package-badge">Recomendado</div>
             <div class="package-header">
@@ -709,7 +647,6 @@
             </div>
           </article>
 
-          <!-- Paquete 4: Aventura del Huila -->
           <article class="package-card">
             <div class="package-header">
               <h3>Aventura del Huila</h3>
@@ -737,7 +674,6 @@
             </div>
           </article>
 
-          <!-- Paquete 5: Amazonas Global -->
           <article class="package-card">
             <div class="package-header">
               <h3>Amazonas Global</h3>
@@ -769,168 +705,182 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         SECCIÓN 7: GALERÍA FOTOGRÁFICA (15 FOTOS) CON LIGHTBOX
-         ========================================== -->
     <section class="gallery-section" id="galeria">
       <div class="container">
         <div class="gallery-header text-center">
-          <span class="section-tag">Fotografía de Autor</span>
+          <span class="section-tag">Fotografía de Autor • Malla Hexagonal</span>
           <h2 class="section-title">Galería Visual de Colombia</h2>
-          <p class="section-subtitle">Haz clic en cualquier imagen para abrirla en alta resolución con nuestro visor interactivo.</p>
+          <p class="section-subtitle">Haz clic en cualquier panel hexagonal para explorar la fotografía en alta resolución con nuestro visor interactivo.</p>
         </div>
 
-        <div class="gallery-grid">
-          <!-- 1. Las Lajas -->
-          <figure class="gallery-item" data-src="img/destinos/santuariodelaslajas.jfif" data-caption="Santuario de Las Lajas — Nariño: Arquitectura neogótica sobre el cañón del río Guáitara.">
-            <img src="img/destinos/santuariodelaslajas.jfif" alt="Santuario de Las Lajas, Nariño, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Santuario de Las Lajas</span>
-            </figcaption>
-          </figure>
+        <div class="gallery-wrapper">
+          <div class="hex-grid">
 
-          <!-- 2. Tayrona -->
-          <figure class="gallery-item" data-src="img/destinos/bahias tayrona.jfif" data-caption="Parque Nacional Natural Tayrona — Magdalena: Selva y arrecifes del Caribe.">
-            <img src="img/destinos/bahias tayrona.jfif" alt="Parque Tayrona, Magdalena, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Parque Tayrona</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/santuariodelaslajas.jfif" data-caption="Santuario de Las Lajas — Nariño: Arquitectura neogótica sobre el cañón del río Guáitara.">
+              <div class="hex-shape">
+                <img src="img/destinos/santuariodelaslajas.jfif" alt="Santuario de Las Lajas, Nariño" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Las Lajas</h3>
+                  <p>Nariño • Andes</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 3. Cocora -->
-          <figure class="gallery-item" data-src="img/destinos/vallecocora.jpg" data-caption="Valle del Cocora — Quindío: Palmas de cera entre la niebla andina.">
-            <img src="img/destinos/vallecocora.jpg" alt="Valle del Cocora, Quindío, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Valle del Cocora</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/bahias tayrona.jfif" data-caption="Parque Nacional Natural Tayrona — Magdalena: Selva y arrecifes del Caribe.">
+              <div class="hex-shape">
+                <img src="img/destinos/bahias tayrona.jfif" alt="Parque Tayrona, Magdalena" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Parque Tayrona</h3>
+                  <p>Magdalena • Caribe</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 4. Parque del Café -->
-          <figure class="gallery-item" data-src="img/destinos/parque del cafe.jfif" data-caption="Parque del Café — Quindío: La esencia de la cosecha colombiana.">
-            <img src="img/destinos/parque del cafe.jfif" alt="Parque del Café, Quindío, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Parque del Café</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/vallecocora.jpg" data-caption="Valle del Cocora — Quindío: Palmas de cera entre la niebla andina.">
+              <div class="hex-shape">
+                <img src="img/destinos/vallecocora.jpg" alt="Valle del Cocora, Quindío" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Valle del Cocora</h3>
+                  <p>Quindío • Eje Cafetero</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 5. Cartagena -->
-          <figure class="gallery-item" data-src="img/destinos/cartagena.jfif" data-caption="Cartagena de Indias — Bolívar: La magia de la arquitectura colonial amurallada.">
-            <img src="img/destinos/cartagena.jfif" alt="Cartagena de Indias, Bolívar, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Cartagena de Indias</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/parque del cafe.jfif" data-caption="Parque del Café — Quindío: La esencia de la cosecha colombiana.">
+              <div class="hex-shape">
+                <img src="img/destinos/parque del cafe.jfif" alt="Parque del Café, Quindío" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Parque del Café</h3>
+                  <p>Quindío • Tradición</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 6. Piedra del Peñol -->
-          <figure class="gallery-item" data-src="img/destinos/piedradelpenol.jpg" data-caption="Piedra del Peñol & Embalse — Guatapé, Antioquia: Monolito gigante y archipiélago esmeralda.">
-            <img src="img/destinos/piedradelpenol.jpg" alt="Piedra del Peñol, Guatapé, Antioquia, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Piedra del Peñol</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/cartagena.jfif" data-caption="Cartagena de Indias — Bolívar: La magia de la arquitectura colonial amurallada.">
+              <div class="hex-shape">
+                <img src="img/destinos/cartagena.jfif" alt="Cartagena de Indias, Bolívar" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Cartagena de Indias</h3>
+                  <p>Bolívar • Colonial</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 7. Guatapé Colonial -->
-          <figure class="gallery-item" data-src="img/destinos/guatape.jpg" data-caption="Guatapé — Antioquia: El pueblo más colorido de Colombia con sus tradicionales zócalos.">
-            <img src="img/destinos/guatape.jpg" alt="Guatapé, Antioquia, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Guatapé Colonial</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/piedradelpenol.jpg" data-caption="Piedra del Peñol & Embalse — Guatapé, Antioquia: Monolito gigante y archipiélago esmeralda.">
+              <div class="hex-shape">
+                <img src="img/destinos/piedradelpenol.jpg" alt="Piedra del Peñol, Antioquia" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Piedra del Peñol</h3>
+                  <p>Guatapé • Antioquia</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 8. Barichara -->
-          <figure class="gallery-item" data-src="img/destinos/barichara.jfif" data-caption="Barichara — Santander: La tranquilidad de la piedra amarilla y la tapia pisada.">
-            <img src="img/destinos/barichara.jfif" alt="Barichara, Santander, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Barichara Colonial</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/guatape.jpg" data-caption="Guatapé — Antioquia: El pueblo más colorido de Colombia con sus tradicionales zócalos.">
+              <div class="hex-shape">
+                <img src="img/destinos/guatape.jpg" alt="Guatapé Colonial, Antioquia" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Guatapé Colonial</h3>
+                  <p>Antioquia • Color</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 9. San Andrés -->
-          <figure class="gallery-item" data-src="img/destinos/san andres.jfif" data-caption="San Andrés Islas — Caribe: Tonos turquesa y arrecifes de coral vivos.">
-            <img src="img/destinos/san andres.jfif" alt="San Andrés Islas, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">San Andrés Islas</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/barichara.jfif" data-caption="Barichara — Santander: La tranquilidad de la piedra amarilla y la tapia pisada.">
+              <div class="hex-shape">
+                <img src="img/destinos/barichara.jfif" alt="Barichara, Santander" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Barichara</h3>
+                  <p>Santander • Patrimonio</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 10. Amazonas -->
-          <figure class="gallery-item" data-src="img/destinos/leticia.jpg" data-caption="Amazonas – Leticia: El gran río y el dosel verde interminable.">
-            <img src="img/destinos/leticia.jpg" alt="Amazonas, Leticia, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Amazonas – Leticia</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/san andres.jfif" data-caption="San Andrés Islas — Caribe: Tonos turquesa y arrecifes de coral vivos.">
+              <div class="hex-shape">
+                <img src="img/destinos/san andres.jfif" alt="San Andrés Islas" loading="lazy">
+                <div class="hex-caption">
+                  <h3>San Andrés Islas</h3>
+                  <p>Caribe • Coral</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 11. Villa de Leyva -->
-          <figure class="gallery-item" data-src="img/destinos/villadeleyva.jpg" data-caption="Villa de Leyva — Boyacá: El silencio majestuoso de la Plaza Mayor.">
-            <img src="img/destinos/villadeleyva.jpg" alt="Villa de Leyva, Boyacá, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Villa de Leyva</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/leticia.jpg" data-caption="Amazonas – Leticia: El gran río y el dosel verde interminable.">
+              <div class="hex-shape">
+                <img src="img/destinos/leticia.jpg" alt="Amazonas, Leticia" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Amazonas – Leticia</h3>
+                  <p>Amazonía • Selva</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 12. Mano del Gigante -->
-          <figure class="gallery-item" data-src="img/destinos/manodelgigante.jpg" data-caption="Mirador La Mano del Gigante — Gigante, Huila: Panorámica sobre el valle del río Magdalena.">
-            <img src="img/destinos/manodelgigante.jpg" alt="Mano del Gigante, Huila, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Mano del Gigante</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/villadeleyva.jpg" data-caption="Villa de Leyva — Boyacá: El silencio majestuoso de la Plaza Mayor.">
+              <div class="hex-shape">
+                <img src="img/destinos/villadeleyva.jpg" alt="Villa de Leyva, Boyacá" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Villa de Leyva</h3>
+                  <p>Boyacá • Historia</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 13. Comuna 13 -->
-          <figure class="gallery-item" data-src="img/destinos/comuna13.jpg" data-caption="Comuna 13 — Medellín: Transformación social y muralismo urbano.">
-            <img src="img/destinos/comuna13.jpg" alt="Comuna 13, Medellín, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Comuna 13</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/manodelgigante.jpg" data-caption="Mirador La Mano del Gigante — Gigante, Huila: Panorámica sobre el valle del río Magdalena.">
+              <div class="hex-shape">
+                <img src="img/destinos/manodelgigante.jpg" alt="Mano del Gigante, Huila" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Mano del Gigante</h3>
+                  <p>Huila • Mirador</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 14. Bogotá Histórica -->
-          <figure class="gallery-item" data-src="img/destinos/bogota.jpg" data-caption="Bogotá D.C. — Plaza de Bolívar, Catedral Primada y cordillera andina.">
-            <img src="img/destinos/bogota.jpg" alt="Plaza de Bolívar, Bogotá, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Bogotá Histórica</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/comuna13.jpg" data-caption="Comuna 13 — Medellín: Transformación social y muralismo urbano.">
+              <div class="hex-shape">
+                <img src="img/destinos/comuna13.jpg" alt="Comuna 13, Medellín" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Comuna 13</h3>
+                  <p>Medellín • Arte Urbano</p>
+                </div>
+              </div>
+            </div>
 
-          <!-- 15. Medellín Metrocable -->
-          <figure class="gallery-item" data-src="img/destinos/medellin.jpg" data-caption="Medellín — Valle de Aburrá: Metrocable, innovación y vistas panorámicas de la ciudad.">
-            <img src="img/destinos/medellin.jpg" alt="Medellín y Metrocable, Antioquia, Colombia" loading="lazy">
-            <figcaption class="gallery-overlay">
-              <span class="gallery-icon">🔍</span>
-              <span class="gallery-text">Medellín & Metrocable</span>
-            </figcaption>
-          </figure>
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/bogota.jpg" data-caption="Bogotá D.C. — Plaza de Bolívar, Catedral Primada y cordillera andina.">
+              <div class="hex-shape">
+                <img src="img/destinos/bogota.jpg" alt="Plaza de Bolívar, Bogotá" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Bogotá Histórica</h3>
+                  <p>Cundinamarca • Capital</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hex gallery-item" tabindex="0" role="button" data-src="img/destinos/medellin.jpg" data-caption="Medellín — Valle de Aburrá: Metrocable, innovación y vistas panorámicas de la ciudad.">
+              <div class="hex-shape">
+                <img src="img/destinos/medellin.jpg" alt="Medellín y Metrocable" loading="lazy">
+                <div class="hex-caption">
+                  <h3>Medellín Metrocable</h3>
+                  <p>Antioquia • Innovación</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Modal Lightbox para la Galería -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visor de imagen ampliada">
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Imagen anterior">‹</button>
       <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar visor">&times;</button>
       <div class="lightbox-content">
         <img src="" alt="" id="lightboxImg">
         <p class="lightbox-caption" id="lightboxCaption"></p>
       </div>
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente imagen">›</button>
     </div>
 
-    <!-- ==========================================
-         SECCIÓN 8: RESEÑAS DE VIAJEROS (TESTIMONIOS)
-         ========================================== -->
     <section class="reviews-section" id="resenas">
       <div class="container">
         <div class="reviews-header text-center">
@@ -940,7 +890,7 @@
         </div>
 
         <div class="reviews-grid">
-          <!-- Reseña 1 -->
+          
           <article class="review-card">
             <div class="review-stars" aria-label="Calificación: 5 de 5 estrellas">★★★★★</div>
             <p class="review-text">
@@ -955,7 +905,6 @@
             </div>
           </article>
 
-          <!-- Reseña 2 -->
           <article class="review-card">
             <div class="review-stars" aria-label="Calificación: 5 de 5 estrellas">★★★★★</div>
             <p class="review-text">
@@ -970,7 +919,6 @@
             </div>
           </article>
 
-          <!-- Reseña 3 -->
           <article class="review-card">
             <div class="review-stars" aria-label="Calificación: 5 de 5 estrellas">★★★★★</div>
             <p class="review-text">
@@ -985,7 +933,6 @@
             </div>
           </article>
 
-          <!-- Reseña 4 -->
           <article class="review-card">
             <div class="review-stars" aria-label="Calificación: 5 de 5 estrellas">★★★★★</div>
             <p class="review-text">
@@ -1000,7 +947,6 @@
             </div>
           </article>
 
-          <!-- Reseña 5 -->
           <article class="review-card">
             <div class="review-stars" aria-label="Calificación: 5 de 5 estrellas">★★★★★</div>
             <p class="review-text">
@@ -1015,7 +961,6 @@
             </div>
           </article>
 
-          <!-- Reseña 6 -->
           <article class="review-card">
             <div class="review-stars" aria-label="Calificación: 5 de 5 estrellas">★★★★★</div>
             <p class="review-text">
@@ -1033,13 +978,10 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         SECCIÓN 9: FORMULARIO DE CONTACTO
-         ========================================== -->
     <section class="contact-section" id="contacto">
       <div class="container">
         <div class="contact-wrapper">
-          <!-- Columna Información -->
+          
           <div class="contact-info">
             <span class="section-tag">Empieza Tu Viaje</span>
             <h2 class="section-title">Contáctanos y planeemos tu próxima aventura</h2>
@@ -1082,7 +1024,6 @@
             </div>
           </div>
 
-          <!-- Columna Formulario -->
           <div class="contact-form-card">
             <form id="contactForm" novalidate aria-label="Formulario de contacto de Aventura Global">
               <div class="form-group">
@@ -1135,7 +1076,6 @@
                 <span>Solicitar Asesoría de Viaje</span>
               </button>
 
-              <!-- Alerta de Confirmación sin recarga -->
               <div class="form-alert" id="formSuccessAlert" role="status" aria-live="polite">
                 <strong>¡Solicitud enviada con éxito! 🎉</strong>
                 <p>Gracias por contactar a Aventura Global. Uno de nuestros expertos en destinos se comunicará contigo en menos de 24 horas.</p>
@@ -1147,9 +1087,6 @@
     </section>
   </main>
 
-  <!-- ==========================================
-       FOOTER
-       ========================================== -->
   <footer class="footer">
     <div class="container footer-container">
       <div class="footer-brand">
@@ -1190,18 +1127,15 @@
     </div>
   </footer>
 
-  <!-- Botón Flotante Volver Arriba -->
   <button class="back-to-top" id="backToTop" aria-label="Volver arriba" title="Volver al inicio">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
 
-  <!-- GSAP 3 & ScrollTrigger CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-  <!-- Script Principal -->
   <script src="js/script.js"></script>
 </body>
 </html>

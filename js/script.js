@@ -1,22 +1,5 @@
-/**
- * AVENTURA GLOBAL - SCRIPT PRINCIPAL
- * "Descubre. Explora. Vive."
- * 
- * Funcionalidades:
- * 1. Menú Hamburguesa Responsive
- * 2. Carrusel de Imágenes con Autoplay y Controles
- * 3. Sección Interactiva "¿Qué tipo de viajero eres?" (Filtro Dinámico)
- * 4. Filtro por Regiones de la Sección Destinos (20 Destinos)
- * 5. Lightbox Modal para la Galería Fotográfica
- * 6. Validación de Formulario de Contacto y Feedback Visual
- * 7. Header con Efecto al Hacer Scroll & ScrollSpy
- */
-
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ==========================================================================
-     1. MENÚ HAMBURGUESA RESPONSIVE
-     ========================================================================== */
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
   const navLinks = document.querySelectorAll('.nav-link');
@@ -29,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
       mainNav.classList.toggle('open');
     });
 
-    // Cerrar menú al hacer clic en cualquier enlace
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
         menuToggle.classList.remove('active');
@@ -38,7 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Cerrar menú al hacer clic fuera
     document.addEventListener('click', (e) => {
       if (!mainNav.contains(e.target) && !menuToggle.contains(e.target) && mainNav.classList.contains('open')) {
         menuToggle.classList.remove('active');
@@ -48,333 +29,408 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
-  /* ==========================================================================
-     2. GALERÍA 3D 360° DE DESTINOS (GSAP + SCROLLTRIGGER)
-     ========================================================================== */
-  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const sphere = document.getElementById('card-sphere');
-    const panelTitle = document.getElementById('card-title');
-    const panelDesc = document.getElementById('card-desc');
-    const panelCategory = document.getElementById('card-category');
-    const currentIndexEl = document.getElementById('current-index');
-    const totalCountEl = document.getElementById('total-count');
-
-    if (sphere && panelTitle && panelDesc) {
-      // Colección de Destinos de Colombia para la Galería 3D
-      const destinos3D = [
-        {
-          title: "Parque Nacional Tayrona",
-          tag: "Magdalena • Caribe",
-          desc: "Encuentro místico entre la selva tropical de la Sierra Nevada y las bahías cristalinas del Caribe.",
-          img: "img/destinos/bahias tayrona.jfif"
-        },
-        {
-          title: "Santuario de Las Lajas",
-          tag: "Nariño • Andes del Sur",
-          desc: "El milagro de la arquitectura gótica suspendido sobre el imponente cañón del río Guáitara.",
-          img: "img/destinos/santuariodelaslajas.jfif"
-        },
-        {
-          title: "Cartagena de Indias",
-          tag: "Bolívar • Caribe Colonial",
-          desc: "Ciudad amurallada, balcones floridos y atardeceres mágicos frente al mar caribeño.",
-          img: "img/destinos/cartagena.jfif"
-        },
-        {
-          title: "Valle del Cocora",
-          tag: "Quindío • Eje Cafetero",
-          desc: "El santuario natural de las palmas de cera más altas del mundo entre la niebla andina.",
-          img: "img/destinos/vallecocora.jpg"
-        },
-        {
-          title: "Piedra del Peñol",
-          tag: "Antioquia • Cordillera",
-          desc: "Monolito gigante con más de 700 escalones hacia una vista panorámica sin igual en Colombia.",
-          img: "img/destinos/piedradelpenol.jpg"
-        },
-        {
-          title: "Guatapé Colonial",
-          tag: "Antioquia • Pueblo Tradicional",
-          desc: "El pueblo de los zócalos más colorido de Colombia, lleno de arte, artesanías y tradición.",
-          img: "img/destinos/guatape.jpg"
-        },
-        {
-          title: "Leticia & Amazonas",
-          tag: "Amazonas • Selva Virgen",
-          desc: "Pulmón del mundo, biodiversidad inigualable y navegación ancestral por el gran río.",
-          img: "img/destinos/leticia.jpg"
-        },
-        {
-          title: "San Andrés Islas",
-          tag: "Archipiélago • Mar de 7 Colores",
-          desc: "Aguas transparentes de tonos turquesa y coral bajo el sol caribeño y cultura raizal.",
-          img: "img/destinos/san andres.jfif"
-        }
-      ];
-
-      const totalCards = destinos3D.length;
-      if (totalCountEl) {
-        totalCountEl.textContent = String(totalCards).padStart(2, "0");
-      }
-
-      // Radio de la circunferencia 3D responsivo
-      function getRadius() {
-        if (window.innerWidth < 640) return 190;
-        if (window.innerWidth < 992) return 240;
-        if (window.innerWidth < 1200) return 300;
-        return 340;
-      }
-
-      const angleStep = 360 / totalCards;
-      const cardsElements = [];
-
-      // Inyección Dinámica de Tarjetas
-      destinos3D.forEach((item, i) => {
-        const card = document.createElement('div');
-        card.classList.add('clay-card');
-        if (i === 0) card.classList.add('active-card');
-
-        card.innerHTML = `
-          <div class="card-img-wrapper">
-            <img src="${item.img}" alt="${item.title}" loading="lazy" />
-          </div>
-          <div class="card-info">
-            <span class="card-tag">${item.tag}</span>
-            <h3 class="card-name">${item.title}</h3>
-          </div>
-        `;
-
-        sphere.appendChild(card);
-        cardsElements.push(card);
-      });
-
-      // Distribución Trigonométrica 3D
-      function layoutCards() {
-        const currentRadius = getRadius();
-        cardsElements.forEach((card, i) => {
-          const angleDeg = i * angleStep;
-          const angleRad = (angleDeg * Math.PI) / 180;
-
-          const x = Math.sin(angleRad) * currentRadius;
-          const z = Math.cos(angleRad) * currentRadius;
-          const y = 0;
-
-          gsap.set(card, {
-            x: x,
-            y: y,
-            z: z,
-            rotationY: angleDeg,
-            rotationX: 0,
-            rotationZ: 0,
-            xPercent: -50,
-            yPercent: -50,
-            transformOrigin: "50% 50%"
-          });
-        });
-      }
-
-      // Posicionar inicialmente
-      layoutCards();
-
-      // Recalcular posiciones en resize
-      let resizeTimer;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(layoutCards, 120);
-      });
-
-      // Función para actualizar el panel de información con micro-animación GSAP
-      function update3DPanel(index) {
-        const data = destinos3D[index];
-        if (currentIndexEl) {
-          currentIndexEl.textContent = String(index + 1).padStart(2, "0");
-        }
-
-        gsap.timeline()
-          .to([panelTitle, panelDesc], {
-            opacity: 0,
-            y: -10,
-            duration: 0.16,
-            ease: "power2.in",
-            onComplete: () => {
-              panelTitle.textContent = data.title;
-              panelDesc.textContent = data.desc;
-              if (panelCategory) {
-                panelCategory.textContent = data.tag.toUpperCase();
-              }
-            }
-          })
-          .to([panelTitle, panelDesc], {
-            opacity: 1,
-            y: 0,
-            duration: 0.22,
-            stagger: 0.04,
-            ease: "power2.out"
-          });
-      }
-
-      // Inicializar primer destino
-      update3DPanel(0);
-
-      // Estado de rotación y animación
-      let currentRotation = 0;
-      let targetRotation = 0;
-      let activeIndex = 0;
-      let isDragging = false;
-      let startX = 0;
-      let startRotation = 0;
-      let autoplayTimer = null;
-
-      // Función para sincronizar la tarjeta activa y el panel de información
-      function syncActiveCard() {
-        // Calcular qué tarjeta está exactamente en el ángulo frontal (0 grados en el espacio visual)
-        const normalizedAngle = (-targetRotation % 360 + 360) % 360;
-        const newIndex = Math.round(normalizedAngle / angleStep) % totalCards;
-
-        if (newIndex !== activeIndex) {
-          activeIndex = newIndex;
-          update3DPanel(activeIndex);
-        }
-
-        cardsElements.forEach((card, idx) => {
-          if (idx === activeIndex) {
-            card.classList.add('active-card');
-          } else {
-            card.classList.remove('active-card');
-          }
-        });
-      }
-
-      // Función para rotar la esfera a una rotación objetivo con GSAP
-      function rotateSphereTo(deg, duration = 0.8) {
-        targetRotation = deg;
-        syncActiveCard();
-
-        gsap.to(sphere, {
-          rotationY: targetRotation,
-          duration: duration,
-          ease: "power2.out"
-        });
-      }
-
-      // Ir a un índice de tarjeta específico
-      function goToIndex(idx) {
-        const stepDiff = idx - activeIndex;
-        // Tomar el camino más corto
-        let targetAngle = -idx * angleStep;
-        
-        // Ajustar targetRotation para que gire fluido sin dar vueltas innecesarias
-        const currentBase = Math.round(targetRotation / 360) * 360;
-        let adjustedTarget = currentBase - (idx * angleStep);
-
-        while (adjustedTarget - targetRotation > 180) adjustedTarget -= 360;
-        while (adjustedTarget - targetRotation < -180) adjustedTarget += 360;
-
-        rotateSphereTo(adjustedTarget, 0.7);
-        resetAutoplay();
-      }
-
-      // Siguiente y Anterior
-      function nextCard() {
-        rotateSphereTo(targetRotation - angleStep, 0.65);
-        resetAutoplay();
-      }
-
-      function prevCard() {
-        rotateSphereTo(targetRotation + angleStep, 0.65);
-        resetAutoplay();
-      }
-
-      // 1. Botones Anterior y Siguiente
-      const btnPrev = document.getElementById('btn-prev-3d');
-      const btnNext = document.getElementById('btn-next-3d');
-
-      if (btnPrev) btnPrev.addEventListener('click', prevCard);
-      if (btnNext) btnNext.addEventListener('click', nextCard);
-
-      // 2. Clic directo en cualquier tarjeta
-      cardsElements.forEach((card, idx) => {
-        card.style.cursor = 'pointer';
-        card.addEventListener('click', (e) => {
-          if (!isDragging) {
-            goToIndex(idx);
-          }
-        });
-      });
-
-      // 3. Arrastre interactivo (Drag & Touch) en el viewport
-      const viewport = document.querySelector('.sphere-viewport') || sphere;
-
-      function onPointerDown(e) {
-        isDragging = true;
-        startX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-        startRotation = targetRotation;
-        gsap.killTweensOf(sphere);
-        resetAutoplay();
-      }
-
-      function onPointerMove(e) {
-        if (!isDragging) return;
-        const currentX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-        const deltaX = currentX - startX;
-        // Factor de sensibilidad de arrastre
-        const sensitivity = 0.45;
-        targetRotation = startRotation + (deltaX * sensitivity);
-        gsap.set(sphere, { rotationY: targetRotation });
-        syncActiveCard();
-      }
-
-      function onPointerUp() {
-        if (!isDragging) return;
-        isDragging = false;
-        // Snap magnético al soltar al elemento más cercano
-        const snappedRotation = Math.round(targetRotation / angleStep) * angleStep;
-        rotateSphereTo(snappedRotation, 0.5);
-      }
-
-      viewport.addEventListener('mousedown', onPointerDown);
-      window.addEventListener('mousemove', onPointerMove);
-      window.addEventListener('mouseup', onPointerUp);
-
-      viewport.addEventListener('touchstart', onPointerDown, { passive: true });
-      window.addEventListener('touchmove', onPointerMove, { passive: true });
-      window.addEventListener('touchend', onPointerUp);
-
-      // 4. Arrastre táctil y con cursor habilitado (sin bloquear scroll vertical de la página)
-
-
-      // 5. Autoplay suave
-      function startAutoplay() {
-        autoplayTimer = setInterval(() => {
-          if (!isDragging) {
-            rotateSphereTo(targetRotation - angleStep, 1.2);
-          }
-        }, 4500);
-      }
-
-      function resetAutoplay() {
-        clearInterval(autoplayTimer);
-        startAutoplay();
-      }
-
-      // Pausar autoplay al hacer hover en la sección
-      const sceneEl = document.querySelector('.scene');
-      if (sceneEl) {
-        sceneEl.addEventListener('mouseenter', () => clearInterval(autoplayTimer));
-        sceneEl.addEventListener('mouseleave', resetAutoplay);
-      }
-
-      startAutoplay();
+  const cinematicData = [
+    {
+      place: 'Magdalena • Sierra Nevada',
+      title: 'PARQUE',
+      title2: 'TAYRONA',
+      description: 'El encuentro místico entre la selva tropical de la Sierra Nevada y las bahías cristalinas de Cabo San Juan.',
+      image: 'img/destinos/Cabo_San_Juan,_Colombia.jpg'
+    },
+    {
+      place: 'Antioquia • Embalse Esmeralda',
+      title: 'GUATAPÉ',
+      title2: '& EL PEÑOL',
+      description: 'El monolito gigante que se eleva sobre un archipiélago de aguas verdes y el pueblo de los zócalos multicolores.',
+      image: 'img/destinos/piedradelpenol.jpg'
+    },
+    {
+      place: 'San Andrés • Mar de 7 Colores',
+      title: 'SAN ANDRÉS',
+      title2: 'ISLAS',
+      description: 'Arrecifes de coral vivos, aguas turquesas cristalinas y la brisa caribeña en el paraíso insular.',
+      image: 'img/destinos/san andres.jfif'
+    },
+    {
+      place: 'Nariño • Andes del Sur',
+      title: 'SANTUARIO',
+      title2: 'LAS LAJAS',
+      description: 'El milagro arquitectónico neogótico suspendido sobre el abismo del cañón del río Guáitara.',
+      image: 'img/destinos/santuariodelaslajas.jfif'
+    },
+    {
+      place: 'Huila • Valle del Magdalena',
+      title: 'MANO DEL',
+      title2: 'GIGANTE',
+      description: 'Majestuoso mirador artesanal con panorámica infinita sobre el valle y las montañas cafeteras del Huila.',
+      image: 'img/destinos/manodelgigante.jpg'
+    },
+    {
+      place: 'Cundinamarca • Sabana Andina',
+      title: 'BOGOTÁ',
+      title2: 'HISTÓRICA',
+      description: 'La Plaza de Bolívar, el centro histórico de La Candelaria y los cerros tutelares de Monserrate.',
+      image: 'img/destinos/bogota.jpg'
     }
+  ];
+
+  const cinematicDemo = document.getElementById('cinematicDemo');
+  const cinematicSlideNumbers = document.getElementById('cinematicSlideNumbers');
+
+  if (cinematicDemo && cinematicSlideNumbers && typeof gsap !== 'undefined') {
+    const cardsHTML = cinematicData.map((item, index) => 
+      `<div class="cinematic-card" id="cin-card-${index}" style="background-image:url('${item.image}')"></div>`
+    ).join('');
+
+    const cardContentsHTML = cinematicData.map((item, index) => 
+      `<div class="cinematic-card-content" id="cin-content-${index}">
+        <div class="cinematic-content-start"></div>
+        <div class="cinematic-content-place">${item.place}</div>
+        <div class="cinematic-content-title-1">${item.title}</div>
+        <div class="cinematic-content-title-2">${item.title2}</div>
+      </div>`
+    ).join('');
+
+    const slideNumbersHTML = cinematicData.map((_, index) => 
+      `<div class="item" id="cin-slide-item-${index}">0${index + 1}</div>`
+    ).join('');
+
+    cinematicDemo.innerHTML = cardsHTML + cardContentsHTML;
+    cinematicSlideNumbers.innerHTML = slideNumbersHTML;
+
+    let order = [0, 1, 2, 3, 4, 5];
+    let detailsEven = true;
+    let isTransitioning = false;
+    let loopTimeout = null;
+
+    let offsetTop = 200;
+    let offsetLeft = 700;
+    let cardWidth = 200;
+    let cardHeight = 280;
+    let gap = 28;
+    let numberSize = 48;
+    const ease = "sine.inOut";
+
+    function updateCinematicMetrics() {
+      const height = window.innerHeight;
+      const width = window.innerWidth;
+      
+      if (width < 480) {
+        cardWidth = 110;
+        cardHeight = 150;
+        gap = 10;
+        offsetTop = height - 200;
+        offsetLeft = Math.max(12, width - (cardWidth * 2 + gap + 16));
+        numberSize = 36;
+      } else if (width < 768) {
+        cardWidth = 135;
+        cardHeight = 180;
+        gap = 14;
+        offsetTop = height - 250;
+        offsetLeft = Math.max(16, width - (cardWidth * 2 + gap + 20));
+        numberSize = 42;
+      } else if (width < 1024) {
+        cardWidth = 165;
+        cardHeight = 225;
+        gap = 18;
+        offsetTop = height - 320;
+        offsetLeft = width - 420;
+        numberSize = 48;
+      } else {
+        cardWidth = 200;
+        cardHeight = 280;
+        gap = 28;
+        offsetTop = height - 380;
+        offsetLeft = width - 750;
+        numberSize = 48;
+      }
+    }
+
+    function getCard(index) { return `#cin-card-${index}`; }
+    function getCardContent(index) { return `#cin-content-${index}`; }
+    function getSliderItem(index) { return `#cin-slide-item-${index}`; }
+
+    function animateElem(target, duration, properties) {
+      return new Promise((resolve) => {
+        gsap.to(target, {
+          ...properties,
+          duration: duration,
+          onComplete: resolve,
+        });
+      });
+    }
+
+    function initCinematicHero() {
+      updateCinematicMetrics();
+      const [active, ...rest] = order;
+      const detailsActive = detailsEven ? "#details-even" : "#details-odd";
+      const detailsInactive = detailsEven ? "#details-odd" : "#details-even";
+
+      gsap.set("#cinematicPagination", {
+        top: offsetTop + cardHeight + 20,
+        left: offsetLeft,
+        y: 60,
+        opacity: 0,
+        zIndex: 60,
+      });
+
+      gsap.set(getCard(active), {
+        x: 0,
+        y: 0,
+        width: window.innerWidth,
+        height: window.innerHeight,
+        zIndex: 10,
+        borderRadius: 0
+      });
+
+      gsap.set(getCardContent(active), { x: 0, y: 0, opacity: 0 });
+      gsap.set(detailsActive, { opacity: 0, zIndex: 22, x: -100 });
+      gsap.set(detailsInactive, { opacity: 0, zIndex: 12 });
+      gsap.set(`${detailsInactive} .text`, { y: 60 });
+      gsap.set(`${detailsInactive} .title-1`, { y: 70 });
+      gsap.set(`${detailsInactive} .title-2`, { y: 70 });
+      gsap.set(`${detailsInactive} .desc`, { y: 40 });
+      gsap.set(`${detailsInactive} .cta`, { y: 40 });
+
+      gsap.set(".cinematic-pagination .progress-sub-foreground", {
+        width: `${(100 / order.length) * (active + 1)}%`,
+      });
+
+      rest.forEach((i, index) => {
+        gsap.set(getCard(i), {
+          x: offsetLeft + 300 + index * (cardWidth + gap),
+          y: offsetTop,
+          width: cardWidth,
+          height: cardHeight,
+          zIndex: 30,
+          borderRadius: 14,
+        });
+        gsap.set(getCardContent(i), {
+          x: offsetLeft + 300 + index * (cardWidth + gap),
+          zIndex: 40,
+          y: offsetTop + cardHeight - 110,
+          opacity: 1
+        });
+        gsap.set(getSliderItem(i), { x: (index + 1) * numberSize });
+      });
+
+      gsap.set("#cinematicIndicator", { x: -window.innerWidth });
+
+      const startDelay = 0.4;
+
+      rest.forEach((i, index) => {
+        gsap.to(getCard(i), {
+          x: offsetLeft + index * (cardWidth + gap),
+          zIndex: 30,
+          ease,
+          delay: startDelay + 0.06 * index,
+        });
+        gsap.to(getCardContent(i), {
+          x: offsetLeft + index * (cardWidth + gap),
+          zIndex: 40,
+          ease,
+          delay: startDelay + 0.06 * index,
+        });
+      });
+
+      gsap.to("#cinematicPagination", { y: 0, opacity: 1, ease, delay: startDelay });
+      gsap.to(detailsActive, { opacity: 1, x: 0, ease, delay: startDelay });
+
+      setTimeout(() => {
+        cinematicLoop();
+      }, 1000);
+    }
+
+    function stepCinematic(direction = 'next') {
+      if (isTransitioning) return Promise.resolve();
+      isTransitioning = true;
+
+      return new Promise((resolve) => {
+        if (direction === 'next') {
+          order.push(order.shift());
+        } else {
+          order.unshift(order.pop());
+        }
+
+        detailsEven = !detailsEven;
+        const detailsActive = detailsEven ? "#details-even" : "#details-odd";
+        const detailsInactive = detailsEven ? "#details-odd" : "#details-even";
+        const cur = cinematicData[order[0]];
+
+        const activeElem = document.querySelector(detailsActive);
+        if (activeElem) {
+          activeElem.querySelector('.place-box .text').textContent = cur.place;
+          activeElem.querySelector('.title-1').textContent = cur.title;
+          activeElem.querySelector('.title-2').textContent = cur.title2;
+          activeElem.querySelector('.desc').textContent = cur.description;
+        }
+
+        gsap.set(detailsActive, { zIndex: 22 });
+        gsap.to(detailsActive, { opacity: 1, delay: 0.35, ease });
+        gsap.to(`${detailsActive} .text`, { y: 0, delay: 0.08, duration: 0.65, ease });
+        gsap.to(`${detailsActive} .title-1`, { y: 0, delay: 0.12, duration: 0.65, ease });
+        gsap.to(`${detailsActive} .title-2`, { y: 0, delay: 0.12, duration: 0.65, ease });
+        gsap.to(`${detailsActive} .desc`, { y: 0, delay: 0.25, duration: 0.45, ease });
+        gsap.to(`${detailsActive} .cta`, { y: 0, delay: 0.3, duration: 0.45, ease });
+        gsap.set(detailsInactive, { zIndex: 12 });
+
+        const [active, ...rest] = order;
+        const prv = rest[rest.length - 1];
+
+        gsap.set(getCard(prv), { zIndex: 10 });
+        gsap.set(getCard(active), { zIndex: 20 });
+        gsap.to(getCard(prv), { scale: 1.35, duration: 0.8, ease });
+
+        gsap.to(getCardContent(active), {
+          y: offsetTop + cardHeight,
+          opacity: 0,
+          duration: 0.25,
+          ease,
+        });
+
+        gsap.to(getSliderItem(active), { x: 0, ease });
+        gsap.to(getSliderItem(prv), { x: -numberSize, ease });
+        gsap.to(".cinematic-pagination .progress-sub-foreground", {
+          width: `${(100 / order.length) * (active + 1)}%`,
+          ease,
+        });
+
+        gsap.to(getCard(active), {
+          x: 0,
+          y: 0,
+          ease,
+          duration: 0.85,
+          width: window.innerWidth,
+          height: window.innerHeight,
+          borderRadius: 0,
+          onComplete: () => {
+            updateCinematicMetrics();
+            const xNew = offsetLeft + (rest.length - 1) * (cardWidth + gap);
+            gsap.set(getCard(prv), {
+              x: xNew,
+              y: offsetTop,
+              width: cardWidth,
+              height: cardHeight,
+              zIndex: 30,
+              borderRadius: 14,
+              scale: 1,
+            });
+
+            gsap.set(getCardContent(prv), {
+              x: xNew,
+              y: offsetTop + cardHeight - 110,
+              opacity: 1,
+              zIndex: 40,
+            });
+            gsap.set(getSliderItem(prv), { x: rest.length * numberSize });
+
+            gsap.set(detailsInactive, { opacity: 0 });
+            gsap.set(`${detailsInactive} .text`, { y: 60 });
+            gsap.set(`${detailsInactive} .title-1`, { y: 70 });
+            gsap.set(`${detailsInactive} .title-2`, { y: 70 });
+            gsap.set(`${detailsInactive} .desc`, { y: 40 });
+            gsap.set(`${detailsInactive} .cta`, { y: 40 });
+
+            isTransitioning = false;
+            resolve();
+          },
+        });
+
+        rest.forEach((i, index) => {
+          if (i !== prv) {
+            const xNew = offsetLeft + index * (cardWidth + gap);
+            gsap.set(getCard(i), { zIndex: 30 });
+            gsap.to(getCard(i), {
+              x: xNew,
+              y: offsetTop,
+              width: cardWidth,
+              height: cardHeight,
+              ease,
+              delay: 0.08 * (index + 1),
+            });
+
+            gsap.to(getCardContent(i), {
+              x: xNew,
+              y: offsetTop + cardHeight - 110,
+              opacity: 1,
+              zIndex: 40,
+              ease,
+              delay: 0.08 * (index + 1),
+            });
+            gsap.to(getSliderItem(i), { x: (index + 1) * numberSize, ease });
+          }
+        });
+      });
+    }
+
+    async function cinematicLoop() {
+      if (document.hidden) {
+        loopTimeout = setTimeout(cinematicLoop, 2000);
+        return;
+      }
+      await animateElem("#cinematicIndicator", 4.5, { x: 0, ease: "none" });
+      await animateElem("#cinematicIndicator", 0.6, { x: window.innerWidth, delay: 0.2, ease: "power2.in" });
+      gsap.set("#cinematicIndicator", { x: -window.innerWidth });
+      await stepCinematic('next');
+      cinematicLoop();
+    }
+
+    const prevBtn = document.getElementById('cinematicPrev');
+    const nextBtn = document.getElementById('cinematicNext');
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        clearTimeout(loopTimeout);
+        gsap.killTweensOf("#cinematicIndicator");
+        gsap.set("#cinematicIndicator", { x: -window.innerWidth });
+        stepCinematic('prev');
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        clearTimeout(loopTimeout);
+        gsap.killTweensOf("#cinematicIndicator");
+        gsap.set("#cinematicIndicator", { x: -window.innerWidth });
+        stepCinematic('next');
+      });
+    }
+
+    cinematicDemo.addEventListener('click', (e) => {
+      const card = e.target.closest('.cinematic-card');
+      if (card && card.id) {
+        const clickedIdx = parseInt(card.id.replace('cin-card-', ''), 10);
+        if (!isNaN(clickedIdx) && clickedIdx !== order[0]) {
+          clearTimeout(loopTimeout);
+          gsap.killTweensOf("#cinematicIndicator");
+          gsap.set("#cinematicIndicator", { x: -window.innerWidth });
+          stepCinematic('next');
+        }
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      updateCinematicMetrics();
+      const [active, ...rest] = order;
+      gsap.set(getCard(active), { width: window.innerWidth, height: window.innerHeight });
+      gsap.set("#cinematicPagination", { top: offsetTop + cardHeight + 16, left: offsetLeft });
+      rest.forEach((i, index) => {
+        gsap.set(getCard(i), {
+          x: offsetLeft + index * (cardWidth + gap),
+          y: offsetTop,
+          width: cardWidth,
+          height: cardHeight
+        });
+        gsap.set(getCardContent(i), {
+          x: offsetLeft + index * (cardWidth + gap),
+          y: offsetTop + cardHeight - (window.innerWidth < 480 ? 75 : 100)
+        });
+      });
+    });
+
+    initCinematicHero();
   }
 
-
-  /* ==========================================================================
-     3. INTERACTIVA "¿QUÉ TIPO DE VIAJERO ERES?" (FILTROS PERSONALIZADOS)
-     ========================================================================== */
   const travelerData = [
     {
       type: 'naturaleza',
@@ -537,7 +593,6 @@ document.addEventListener('DOMContentLoaded', () => {
       travelerResults.appendChild(card);
     });
 
-    // Animación suave de entrada de resultados
     if (typeof gsap !== 'undefined') {
       const cards = travelerResults.querySelectorAll('.traveler-card');
       gsap.fromTo(cards, 
@@ -557,14 +612,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Carga inicial (Todos)
     renderTravelerDestinations('todos');
   }
 
-
-  /* ==========================================================================
-     4. FILTRO DE REGIONES CON ANIMACIÓN GSAP (SECCIÓN DESTINOS)
-     ========================================================================== */
   const regionTabs = document.querySelectorAll('#regionTabs .tab-btn');
   const destCards = document.querySelectorAll('#destinationsGrid .dest-card');
 
@@ -587,7 +637,6 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
 
-        // Animación GSAP de entrada fluida de tarjetas filtradas
         if (typeof gsap !== 'undefined' && visibleCards.length > 0) {
           gsap.fromTo(visibleCards,
             { opacity: 0, scale: 0.95, y: 20 },
@@ -598,39 +647,140 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const expandCards = document.querySelectorAll('.expand-card');
+  if (expandCards.length > 0) {
+    expandCards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        
+        if (card.classList.contains('active') && (e.target.closest('.btn-expand-view') || e.target.closest('.expand-card-content'))) {
+          const src = card.getAttribute('data-src');
+          const caption = card.getAttribute('data-caption');
+          openLightboxBySrc(src, caption);
+          return;
+        }
 
-  /* ==========================================================================
-     5. LIGHTBOX MODAL (GALERÍA FOTOGRÁFICA)
-     ========================================================================== */
+        expandCards.forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-expanded', 'false');
+        });
+        card.classList.add('active');
+        card.setAttribute('aria-expanded', 'true');
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+  }
+
   const galleryItems = document.querySelectorAll('.gallery-item');
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+
+  const lightboxPhotos = [];
+  galleryItems.forEach(item => {
+    lightboxPhotos.push({
+      src: item.getAttribute('data-src'),
+      caption: item.getAttribute('data-caption')
+    });
+  });
+
+  let currentPhotoIndex = 0;
+
+  function updateLightboxImage(index) {
+    if (!lightboxPhotos[index]) return;
+    currentPhotoIndex = index;
+    const photo = lightboxPhotos[currentPhotoIndex];
+
+    if (typeof gsap !== 'undefined') {
+      gsap.to(lightboxImg, {
+        opacity: 0,
+        scale: 0.95,
+        duration: 0.15,
+        onComplete: () => {
+          lightboxImg.src = photo.src;
+          lightboxImg.alt = photo.caption;
+          if (lightboxCaption) lightboxCaption.textContent = photo.caption;
+          gsap.to(lightboxImg, { opacity: 1, scale: 1, duration: 0.25, ease: 'power2.out' });
+        }
+      });
+    } else {
+      lightboxImg.src = photo.src;
+      lightboxImg.alt = photo.caption;
+      if (lightboxCaption) lightboxCaption.textContent = photo.caption;
+    }
+  }
+
+  function openLightboxByIndex(index) {
+    if (!lightbox) return;
+    currentPhotoIndex = index;
+    const photo = lightboxPhotos[currentPhotoIndex];
+    if (lightboxImg && photo) {
+      lightboxImg.src = photo.src;
+      lightboxImg.alt = photo.caption;
+      if (lightboxCaption) lightboxCaption.textContent = photo.caption;
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo('.lightbox-content', 
+          { scale: 0.85, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(1.4)' }
+        );
+      }
+    }
+  }
+
+  function openLightboxBySrc(src, caption) {
+    const foundIndex = lightboxPhotos.findIndex(p => p.src === src);
+    if (foundIndex !== -1) {
+      openLightboxByIndex(foundIndex);
+    } else {
+      if (lightboxImg) {
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        if (lightboxCaption) lightboxCaption.textContent = caption;
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+  }
 
   if (lightbox && galleryItems.length > 0) {
-    galleryItems.forEach(item => {
+    galleryItems.forEach((item, index) => {
       item.addEventListener('click', () => {
-        const fullSrc = item.getAttribute('data-src');
-        const caption = item.getAttribute('data-caption');
+        openLightboxByIndex(index);
+      });
 
-        if (lightboxImg && lightboxCaption) {
-          lightboxImg.src = fullSrc;
-          lightboxImg.alt = caption;
-          lightboxCaption.textContent = caption;
-          lightbox.classList.add('active');
-          lightbox.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
-
-          if (typeof gsap !== 'undefined') {
-            gsap.fromTo('.lightbox-content', 
-              { scale: 0.85, opacity: 0 },
-              { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(1.5)' }
-            );
-          }
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightboxByIndex(index);
         }
       });
     });
+
+    function showNextPhoto() {
+      const nextIndex = (currentPhotoIndex + 1) % lightboxPhotos.length;
+      updateLightboxImage(nextIndex);
+    }
+
+    function showPrevPhoto() {
+      const prevIndex = (currentPhotoIndex - 1 + lightboxPhotos.length) % lightboxPhotos.length;
+      updateLightboxImage(prevIndex);
+    }
+
+    if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); showNextPhoto(); });
+    if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); showPrevPhoto(); });
 
     function closeLightbox() {
       if (typeof gsap !== 'undefined') {
@@ -665,16 +815,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') {
         closeLightbox();
+      } else if (e.key === 'ArrowRight') {
+        showNextPhoto();
+      } else if (e.key === 'ArrowLeft') {
+        showPrevPhoto();
       }
     });
   }
 
-
-  /* ==========================================================================
-     6. VALIDACIÓN DEL FORMULARIO DE CONTACTO
-     ========================================================================== */
   const contactForm = document.getElementById('contactForm');
   const formSuccessAlert = document.getElementById('formSuccessAlert');
 
@@ -763,10 +914,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
-  /* ==========================================================================
-     7. HEADER SCROLL, SCROLLSPY, PROGRESO DE LECTURA Y BOTÓN VOLVER ARRIBA
-     ========================================================================== */
   const header = document.getElementById('header');
   const sections = document.querySelectorAll('section[id]');
   const progressBar = document.getElementById('scrollProgressBar');
@@ -775,14 +922,12 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', () => {
     const scrollY = window.pageYOffset;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    
-    // 1. Barra de progreso de lectura superior
+
     if (progressBar && docHeight > 0) {
       const scrollPercent = (scrollY / docHeight) * 100;
       progressBar.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
     }
 
-    // 2. Botón Volver Arriba
     if (backToTopBtn) {
       if (scrollY > 450) {
         backToTopBtn.classList.add('visible');
@@ -791,7 +936,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // 3. Efecto Header
     if (header) {
       if (scrollY > 50) {
         header.classList.add('scrolled');
@@ -800,7 +944,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // 4. ScrollSpy
     sections.forEach(current => {
       const sectionHeight = current.offsetHeight;
       const sectionTop = current.offsetTop - 130;
@@ -824,33 +967,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
-  /* ==========================================================================
-     8. ANIMACIONES GLOBALES DE SCROLL GSAP (SECCIONES Y ELEMENTOS)
-     ========================================================================== */
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 
-    // A. Animación de Entrada del Hero Principal
-    gsap.timeline({ defaults: { ease: "power3.out" } })
-      .fromTo('.hero-badge', { opacity: 0, y: -25, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, delay: 0.2, clearProps: "all" })
-      .fromTo('.hero-title', { opacity: 0, y: 35 }, { opacity: 1, y: 0, duration: 1, clearProps: "all" }, "-=0.5")
-      .fromTo('.hero-subtitle', { opacity: 0, y: 25 }, { opacity: 1, y: 0, duration: 0.9, clearProps: "all" }, "-=0.6")
-      .fromTo('.hero-actions .btn', { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.15, duration: 0.75, clearProps: "all" }, "-=0.5");
-
-    // B. Parallax suave en el fondo del Hero
-    gsap.to('.hero-overlay', {
-      yPercent: 25,
-      ease: "none",
-      scrollTrigger: {
-        trigger: '.hero',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true
-      }
-    });
-
-    // C. Revelado general de títulos de sección y textos guía
     gsap.utils.toArray('.section-tag, .section-title, .section-subtitle, .discover-lead, .traveler-lead, .packages-header p, .reviews-header p').forEach(el => {
       gsap.fromTo(el, 
         { opacity: 0, y: 28 },
@@ -869,7 +988,6 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     });
 
-    // D. Tarjetas de Regiones (Sección 3)
     gsap.fromTo('.regions-grid .region-card', 
       { opacity: 0, y: 40, scale: 0.96 },
       {
@@ -888,7 +1006,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     );
 
-    // E. Tarjetas de Destinos en Cuadrícula (Sección 5) con ScrollTrigger.batch
     ScrollTrigger.batch('.destinations-grid .dest-card', {
       onEnter: batch => gsap.fromTo(batch,
         { opacity: 0, y: 35, scale: 0.96 },
@@ -897,7 +1014,6 @@ document.addEventListener('DOMContentLoaded', () => {
       start: "top 92%"
     });
 
-    // F. Tarjetas de Paquetes Turísticos y Precios (Sección 6)
     gsap.fromTo('.packages-grid .package-card', 
       { opacity: 0, y: 40, scale: 0.96 },
       {
@@ -916,16 +1032,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     );
 
-    // G. Galería Fotográfica (Sección 7)
-    ScrollTrigger.batch('.gallery-grid .gallery-item', {
+    ScrollTrigger.batch('.hex-grid .hex', {
       onEnter: batch => gsap.fromTo(batch,
-        { opacity: 0, scale: 0.92, y: 25 },
-        { opacity: 1, scale: 1, y: 0, stagger: 0.04, duration: 0.55, ease: "power2.out", clearProps: "opacity,transform", overwrite: "auto" }
+        { opacity: 0, scale: 0.88, y: 30 },
+        { opacity: 1, scale: 1, y: 0, stagger: 0.05, duration: 0.6, ease: "back.out(1.4)", clearProps: "opacity,transform", overwrite: "auto" }
       ),
-      start: "top 94%"
+      start: "top 92%"
     });
 
-    // H. Reseñas de Viajeros (Sección 8)
     gsap.fromTo('.reviews-grid .review-card', 
       { opacity: 0, y: 35 },
       {
@@ -943,7 +1057,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     );
 
-    // I. Sección de Contacto (Sección 9)
     gsap.fromTo('.contact-info', 
       { opacity: 0, x: -40 },
       {
@@ -976,16 +1089,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     );
 
-    // Recalcular ScrollTrigger cuando carguen completamente imágenes y recursos
     window.addEventListener('load', () => {
       ScrollTrigger.refresh();
     });
   }
 
-
-  /* ==========================================================================
-     9. MICRO-INTERACCIÓN DE INCLINACIÓN 3D (3D TILT EFFECT AL PASAR EL CURSOR)
-     ========================================================================== */
   function initCardTilt() {
     const tiltCards = document.querySelectorAll('.region-card, .package-card, .dest-card, .review-card');
     tiltCards.forEach(card => {
@@ -1009,4 +1117,3 @@ document.addEventListener('DOMContentLoaded', () => {
   initCardTilt();
 
 });
-
