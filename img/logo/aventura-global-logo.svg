@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 110" width="450" height="110">
+  <defs>
+    <!-- Gradientes -->
+    <linearGradient id="ringGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9a3c"/>
+      <stop offset="50%" stop-color="#ff7300"/>
+      <stop offset="100%" stop-color="#e05300"/>
+    </linearGradient>
+
+    <linearGradient id="skyGradL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+
+    <linearGradient id="seaGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+
+    <linearGradient id="logoOrangeTextL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+
+    <linearGradient id="compassOrangeL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+
+    <clipPath id="circleClipL">
+      <circle cx="55" cy="55" r="45"/>
+    </clipPath>
+  </defs>
+
+  <!-- ================= EMBLEMA CIRCULAR (Izquierda) ================= -->
+  <g>
+    <!-- Anillo Naranja Exterior -->
+    <circle cx="55" cy="55" r="50" fill="none" stroke="url(#ringGradL)" stroke-width="4.5"/>
+    <circle cx="55" cy="55" r="46" fill="#082f49"/>
+
+    <!-- Contenido Recortado -->
+    <g clip-path="url(#circleClipL)">
+      <rect x="5" y="5" width="100" height="100" fill="url(#skyGradL)"/>
+
+      <!-- Retícula de coordenadas -->
+      <ellipse cx="55" cy="38" rx="38" ry="26" fill="none" stroke="#0284c7" stroke-width="1" opacity="0.4"/>
+      <ellipse cx="55" cy="38" rx="22" ry="26" fill="none" stroke="#0284c7" stroke-width="0.8" opacity="0.4"/>
+      <line x1="17" y1="38" x2="93" y2="38" stroke="#0284c7" stroke-width="1" opacity="0.4"/>
+
+      <!-- Sol y Mapa -->
+      <circle cx="52" cy="38" r="8" fill="#fbbf24"/>
+      <path d="M53 24 Q60 22 62 28 Q66 32 63 38 Q60 42 56 44 Q51 42 49 36 Q50 28 53 24 Z" fill="#059669" opacity="0.95"/>
+
+      <!-- Avión -->
+      <path d="M32 44 Q42 30 60 26" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+      <g transform="translate(46, 26) scale(0.38) rotate(-22)">
+        <path d="M12 2 L15 11 L25 14 L15 16 L14 23 L10 20 L8 22 L8 17 L0 14 L8 12 Z" fill="#0284c7"/>
+      </g>
+
+      <!-- Cóndor -->
+      <g transform="translate(65, 27) scale(0.24) rotate(-8)">
+        <path d="M0 8 Q10 0 22 2 Q32 0 44 8 Q30 8 22 14 Q14 8 0 8 Z" fill="#1e293b"/>
+      </g>
+
+      <!-- Montañas Nevadas -->
+      <polygon points="20,72 38,48 55,72" fill="#475569"/>
+      <polygon points="38,48 32,58 37,60 40,56 44,60 38,48" fill="#ffffff"/>
+
+      <polygon points="36,78 56,38 78,78" fill="#334155"/>
+      <polygon points="56,38 48,52 54,56 57,50 62,56 67,51 56,38" fill="#ffffff"/>
+
+      <!-- Selva -->
+      <path d="M10 82 Q24 62 42 74 Q54 68 64 78 L64 110 L10 110 Z" fill="#15803d"/>
+      <circle cx="20" cy="76" r="8" fill="#22c55e" opacity="0.8"/>
+
+      <!-- Río y Mar -->
+      <path d="M57 60 Q53 70 63 76 Q51 84 50 96 L75 105 Q62 90 70 80 Q65 72 59 60 Z" fill="url(#seaGradL)"/>
+      <path d="M50 96 Q65 92 88 94 L105 105 L50 105 Z" fill="url(#seaGradL)"/>
+      <path d="M49 96 Q65 93 78 96 Q70 98 56 99 Z" fill="#fde047"/>
+
+      <!-- Faro -->
+      <g transform="translate(78, 80) scale(0.4)">
+        <polygon points="8,26 14,4 18,4 24,26" fill="#ffffff"/>
+        <polygon points="9,20 13,10 19,10 23,20" fill="#dc2626"/>
+      </g>
+
+      <!-- Brújula Rosa de los Vientos -->
+      <g transform="translate(80, 80)">
+        <circle cx="0" cy="0" r="14" fill="#ffffff" stroke="url(#ringGradL)" stroke-width="1.5"/>
+        <polygon points="0,0 -2,-2 0,-11 2,-2" fill="url(#compassOrangeL)"/>
+        <polygon points="0,0 0,-11 2,-2" fill="#c2410c"/>
+        <polygon points="0,0 -2,2 0,11 2,2" fill="url(#compassOrangeL)"/>
+        <polygon points="0,0 0,11 -2,2" fill="#c2410c"/>
+        <polygon points="0,0 2,-2 11,0 2,2" fill="url(#compassOrangeL)"/>
+        <polygon points="0,0 11,0 2,2" fill="#c2410c"/>
+        <polygon points="0,0 -2,-2 -11,0 -2,2" fill="url(#compassOrangeL)"/>
+        <polygon points="0,0 -11,0 -2,-2" fill="#c2410c"/>
+        <circle cx="0" cy="0" r="2" fill="#ffffff" stroke="url(#compassOrangeL)" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= TIPOGRAFÍA CORPORATIVA (Derecha) ================= -->
+  <g transform="translate(125, 58)">
+    <text x="0" y="0" font-family="'Outfit', -apple-system, sans-serif" font-size="34" font-weight="900" letter-spacing="1.5" fill="#073b64">
+      AVENTURA
+    </text>
+    <text x="194" y="0" font-family="'Outfit', -apple-system, sans-serif" font-size="34" font-weight="900" letter-spacing="1.5" fill="url(#logoOrangeTextL)">
+      GLOBAL
+    </text>
+  </g>
+
+  <!-- Slogan Oficial -->
+  <text x="228" y="86" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="800" letter-spacing="5" text-transform="uppercase" fill="#0f172a">
+    VIAJES SIN LÍMITES
+  </text>
+</svg>

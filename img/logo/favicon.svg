@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="ringFav" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9a3c"/>
+      <stop offset="50%" stop-color="#ff7300"/>
+      <stop offset="100%" stop-color="#e05300"/>
+    </linearGradient>
+    <linearGradient id="skyFav" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+    <clipPath id="favClip">
+      <circle cx="50" cy="50" r="41"/>
+    </clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="none" stroke="url(#ringFav)" stroke-width="4.5"/>
+  <circle cx="50" cy="50" r="42" fill="#082f49"/>
+  <g clip-path="url(#favClip)">
+    <rect x="0" y="0" width="100" height="100" fill="url(#skyFav)"/>
+    <circle cx="48" cy="35" r="7" fill="#fbbf24"/>
+    <path d="M48 20 Q56 18 58 24 Q62 28 59 34 Q56 38 52 40 Q47 38 45 32 Q46 24 48 20 Z" fill="#059669"/>
+    <!-- Avión -->
+    <g transform="translate(38, 22) scale(0.35) rotate(-22)">
+      <path d="M12 2 L15 11 L25 14 L15 16 L14 23 L10 20 L8 22 L8 17 L0 14 L8 12 Z" fill="#0284c7"/>
+    </g>
+    <!-- Montaña -->
+    <polygon points="26,75 50,34 74,75" fill="#334155"/>
+    <polygon points="50,34 42,48 48,52 51,46 56,52 61,47 50,34" fill="#ffffff"/>
+    <path d="M10 78 Q24 58 42 70 Q54 64 64 74 L64 100 L10 100 Z" fill="#15803d"/>
+    <path d="M50 56 Q46 66 56 72 Q44 80 43 92 L75 100 L50 100 Z" fill="#0284c7"/>
+    <!-- Brújula -->
+    <g transform="translate(74, 74)">
+      <circle cx="0" cy="0" r="14" fill="#ffffff" stroke="url(#ringFav)" stroke-width="1.5"/>
+      <polygon points="0,0 -2,-2 0,-11 2,-2" fill="#ea580c"/>
+      <polygon points="0,0 -2,2 0,11 2,2" fill="#ea580c"/>
+      <polygon points="0,0 2,-2 11,0 2,2" fill="#ea580c"/>
+      <polygon points="0,0 -2,-2 -11,0 -2,2" fill="#ea580c"/>
+      <circle cx="0" cy="0" r="2" fill="#ffffff" stroke="#ea580c" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

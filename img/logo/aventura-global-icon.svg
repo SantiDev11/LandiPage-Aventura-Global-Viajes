@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <!-- Gradientes -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9a3c"/>
+      <stop offset="50%" stop-color="#ff7300"/>
+      <stop offset="100%" stop-color="#e05300"/>
+    </linearGradient>
+
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+
+    <linearGradient id="globeGridGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.3"/>
+    </linearGradient>
+
+    <linearGradient id="seaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+
+    <linearGradient id="compassOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+
+    <clipPath id="circleClip">
+      <circle cx="100" cy="100" r="82"/>
+    </clipPath>
+  </defs>
+
+  <!-- Anillo Exterior Naranja -->
+  <circle cx="100" cy="100" r="92" fill="none" stroke="url(#ringGrad)" stroke-width="7"/>
+  <circle cx="100" cy="100" r="84" fill="#082f49"/>
+
+  <!-- Contenido Interior Recortado en Círculo -->
+  <g clip-path="url(#circleClip)">
+    <!-- Cielo -->
+    <rect x="0" y="0" width="200" height="200" fill="url(#skyGrad)"/>
+
+    <!-- Retícula de Globo / Coordenadas -->
+    <ellipse cx="100" cy="65" rx="72" ry="50" fill="none" stroke="url(#globeGridGrad)" stroke-width="1.8"/>
+    <ellipse cx="100" cy="65" rx="42" ry="50" fill="none" stroke="url(#globeGridGrad)" stroke-width="1.5"/>
+    <line x1="28" y1="65" x2="172" y2="65" stroke="url(#globeGridGrad)" stroke-width="1.8"/>
+    <line x1="100" y1="18" x2="100" y2="115" stroke="url(#globeGridGrad)" stroke-width="1.8"/>
+
+    <!-- Silueta Mapa de Colombia y Sol -->
+    <circle cx="94" cy="68" r="14" fill="#fbbf24"/>
+    
+    <!-- Mapa de Colombia (Esmeralda) -->
+    <path d="M96 42 Q108 40 112 50 Q118 56 114 66 Q108 72 102 76 Q94 72 90 62 Q92 50 96 42 Z" fill="#059669" opacity="0.9"/>
+    <path d="M106 38 Q116 36 120 44 Q114 48 106 44 Z" fill="#10b981"/>
+
+    <!-- Avión en vuelo con estela orbital -->
+    <path d="M60 78 Q78 52 110 46" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+    <!-- Avión azul -->
+    <g transform="translate(82, 45) scale(0.65) rotate(-22)">
+      <path d="M12 2 L15 11 L25 14 L15 16 L14 23 L10 20 L8 22 L8 17 L0 14 L8 12 Z" fill="#0284c7"/>
+    </g>
+
+    <!-- Cóndor Andino en el cielo -->
+    <g transform="translate(118, 48) scale(0.42) rotate(-8)">
+      <path d="M0 8 Q10 0 22 2 Q32 0 44 8 Q30 8 22 14 Q14 8 0 8 Z" fill="#1e293b"/>
+      <path d="M20 12 L24 16 L22 18 Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Cordillera de los Andes / Montañas nevadas -->
+    <!-- Montaña Izquierda -->
+    <polygon points="40,125 70,82 100,125" fill="#475569"/>
+    <polygon points="70,82 60,98 68,102 74,96 80,102 70,82" fill="#ffffff"/>
+
+    <!-- Montaña Central Principal -->
+    <polygon points="68,135 102,68 138,135" fill="#334155"/>
+    <polygon points="102,68 88,90 98,96 104,88 112,98 120,90 102,68" fill="#ffffff"/>
+    <path d="M102 68 L104 88 L114 96 L108 120 L138 135" fill="#1e293b" opacity="0.3"/>
+
+    <!-- Montaña Derecha -->
+    <polygon points="112,130 142,88 168,130" fill="#475569"/>
+    <polygon points="142,88 134,100 140,104 146,98 152,104 142,88" fill="#ffffff"/>
+
+    <!-- Selva Tropical y Colinas Verdes -->
+    <path d="M20 140 Q45 108 75 125 Q95 115 110 130 L110 180 L20 180 Z" fill="#15803d"/>
+    <path d="M18 155 Q42 125 68 142 L68 180 L18 180 Z" fill="#166534"/>
+
+    <!-- Palmeras & Vegetación -->
+    <circle cx="38" cy="132" r="14" fill="#22c55e" opacity="0.8"/>
+    <circle cx="56" cy="138" r="12" fill="#15803d"/>
+    <circle cx="28" cy="146" r="10" fill="#14532d"/>
+
+    <!-- Flor tropical & Colibrí -->
+    <circle cx="44" cy="158" r="5" fill="#f43f5e"/>
+    <circle cx="44" cy="158" r="2" fill="#fef08a"/>
+    <path d="M48 146 Q54 142 58 148 Q52 150 48 146 Z" fill="#06b6d4"/>
+
+    <!-- Río Serpenteante que desemboca en el Mar Caribe -->
+    <path d="M104 105 Q98 120 115 132 Q95 145 92 165 Q90 178 102 188 L140 188 Q115 160 128 140 Q118 125 108 105 Z" fill="url(#seaGrad)"/>
+
+    <!-- Océano / Mar Caribe y Costa -->
+    <path d="M92 165 Q115 158 150 162 Q175 165 182 175 L182 188 L92 188 Z" fill="url(#seaGrad)"/>
+
+    <!-- Costa de Arena y Arrecife -->
+    <path d="M90 166 Q115 160 135 166 Q125 170 100 171 Z" fill="#fde047" opacity="0.9"/>
+    <circle cx="98" cy="174" r="3" fill="#f43f5e" opacity="0.8"/>
+    <circle cx="106" cy="176" r="2.5" fill="#06b6d4" opacity="0.8"/>
+
+    <!-- Faro en el acantilado -->
+    <g transform="translate(138, 142) scale(0.7)">
+      <!-- Acantilado rocoso -->
+      <path d="M0 32 Q10 24 22 28 L28 42 L-6 42 Z" fill="#78716c"/>
+      <!-- Torre del faro -->
+      <polygon points="8,26 14,4 18,4 24,26" fill="#ffffff"/>
+      <polygon points="9,20 13,10 19,10 23,20" fill="#dc2626"/>
+      <!-- Cúpula y linterna -->
+      <rect x="13" y="1" width="6" height="3" fill="#1e293b"/>
+      <circle cx="16" cy="2.5" r="2" fill="#fef08a"/>
+    </g>
+
+    <!-- Rosa de los Vientos / Brújula Náutica (Frontal Derecha) -->
+    <g transform="translate(142, 142)">
+      <!-- Círculo base de la brújula -->
+      <circle cx="0" cy="0" r="26" fill="#ffffff" stroke="url(#ringGrad)" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="22" fill="none" stroke="url(#ringGrad)" stroke-width="1.2" stroke-dasharray="2, 2"/>
+
+      <!-- Puntas de la estrella de la brújula (N, S, E, O) -->
+      <!-- Norte -->
+      <polygon points="0,0 -4,-4 0,-20 4,-4" fill="url(#compassOrange)"/>
+      <polygon points="0,0 0,-20 4,-4" fill="#c2410c"/>
+
+      <!-- Sur -->
+      <polygon points="0,0 -4,4 0,20 4,4" fill="url(#compassOrange)"/>
+      <polygon points="0,0 0,20 -4,4" fill="#c2410c"/>
+
+      <!-- Este -->
+      <polygon points="0,0 4,-4 20,0 4,4" fill="url(#compassOrange)"/>
+      <polygon points="0,0 20,0 4,4" fill="#c2410c"/>
+
+      <!-- Oeste -->
+      <polygon points="0,0 -4,-4 -20,0 -4,4" fill="url(#compassOrange)"/>
+      <polygon points="0,0 -20,0 -4,-4" fill="#c2410c"/>
+
+      <!-- Puntas intermedias (NE, SE, SO, NO) -->
+      <polygon points="0,0 0,-12 12,0" fill="#fdba74" opacity="0.6"/>
+      <polygon points="0,0 0,12 12,0" fill="#fdba74" opacity="0.6"/>
+      <polygon points="0,0 0,12 -12,0" fill="#fdba74" opacity="0.6"/>
+      <polygon points="0,0 0,-12 -12,0" fill="#fdba74" opacity="0.6"/>
+
+      <!-- Centro de la brújula -->
+      <circle cx="0" cy="0" r="4" fill="#ffffff" stroke="url(#compassOrange)" stroke-width="1.8"/>
+
+      <!-- Letras Cardinales N, S, E, W -->
+      <text x="0" y="-13" font-family="'Outfit', sans-serif" font-size="6" font-weight="900" text-anchor="middle" fill="#0f172a">N</text>
+      <text x="0" y="18" font-family="'Outfit', sans-serif" font-size="6" font-weight="900" text-anchor="middle" fill="#0f172a">S</text>
+      <text x="15" y="2" font-family="'Outfit', sans-serif" font-size="6" font-weight="900" text-anchor="middle" fill="#0f172a">E</text>
+      <text x="-15" y="2" font-family="'Outfit', sans-serif" font-size="6" font-weight="900" text-anchor="middle" fill="#0f172a">W</text>
+    </g>
+  </g>
+</svg>
